@@ -1,0 +1,1011 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff5eb">
+  <title>AGBSN | सर्व ब्राह्मण युवक-युवती परिचय सम्मेलन</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #38241f;
+      --muted: #806b61;
+      --line: #f0dfd2;
+      --paper: #fffdfa;
+      --canvas: #fff7ef;
+      --green: #c34824;
+      --green-dark: #982c20;
+      --green-pale: #fff0e3;
+      --saffron: #ed7228;
+      --saffron-pale: #fff0dc;
+      --red: #ad3027;
+      --shadow: 0 16px 46px rgba(143, 48, 20, .09);
+      font-family: "Noto Sans Devanagari", "Nirmala UI", Mangal, ui-sans-serif, system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; min-width: 320px; background: var(--canvas); color: var(--ink); }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    .app { min-height: 100vh; display: grid; grid-template-columns: 252px minmax(0, 1fr); }
+    .sidebar {
+      position: sticky; top: 0; height: 100vh; padding: 28px 18px 22px;
+      display: flex; flex-direction: column; background: linear-gradient(165deg, #77241f 0%, #a83220 58%, #bd4b22 100%); color: #fff;
+    }
+    .brand { display: flex; gap: 12px; align-items: center; padding: 4px 8px 30px; }
+    .brand-mark {
+      display: grid; place-items: center; width: 43px; height: 43px; border-radius: 14px;
+      background: linear-gradient(145deg, #ffd99c, #ffae58); color: #84281f; font-family: "Noto Serif Devanagari", "Nirmala UI", Mangal, serif; font-size: 19px; font-weight: 700;
+    }
+    .brand-name { font-family: "Noto Serif Devanagari", "Nirmala UI", Mangal, serif; font-size: 22px; letter-spacing: .04em; }
+    .brand-caption { margin-top: 3px; color: #f5cbb4; font-size: 10px; }
+    .nav-label { padding: 10px 12px; color: #f2bfa7; font-size: 10px; font-weight: 700; }
+    .nav { display: grid; gap: 6px; }
+    .nav-button {
+      width: 100%; display: flex; align-items: center; gap: 12px; padding: 12px;
+      border: 0; border-radius: 10px; background: transparent; color: #ffe4d7;
+      text-align: left; font-size: 13px; transition: background .2s, color .2s;
+    }
+    .nav-button:hover, .nav-button.active { background: rgba(255,211,167,.18); color: #fff; box-shadow: inset 3px 0 #ffb45e; }
+    .nav-icon { width: 20px; text-align: center; font-size: 16px; }
+    .side-note { margin-top: auto; padding: 15px; border: 1px solid rgba(255,211,167,.28); border-radius: 12px; background: rgba(255,255,255,.06); color: #ffe4d7; }
+    .side-note strong { display: block; margin-bottom: 6px; color: #fff; font-size: 12px; }
+    .side-note p { margin: 0; font-size: 11px; line-height: 1.6; }
+    .side-foot { padding: 18px 10px 0; color: #f2bfa7; font-size: 10px; }
+    main { min-width: 0; }
+    .topbar {
+      height: 72px; display: flex; align-items: center; justify-content: space-between;
+      padding: 0 clamp(20px, 4vw, 56px); border-bottom: 1px solid var(--line); background: rgba(255,253,250,.92);
+    }
+    .crumb { color: var(--muted); font-size: 12px; }
+    .crumb strong { color: var(--ink); font-weight: 600; }
+    .top-right { display: flex; align-items: center; gap: 14px; }
+    .secure-label { color: #806b61; font-size: 11px; }
+    .server-status { display: inline-flex; align-items: center; gap: 7px; color: #806b61; font-size: 10px; white-space: nowrap; }
+    .server-status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #d78a3b; box-shadow: 0 0 0 3px #fff0dc; }
+    .server-status.online::before { background: #38804e; box-shadow: 0 0 0 3px #e4f2e7; }
+    .server-status.offline::before { background: #ad3027; box-shadow: 0 0 0 3px #fae7e2; }
+    .avatar { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--green-pale); color: var(--green); font-size: 12px; font-weight: 700; }
+    .content { width: min(1120px, 100%); margin: 0 auto; padding: 38px clamp(20px, 4vw, 56px) 60px; }
+    .view { display: none; }
+    .view.active { display: block; }
+    .eyebrow { color: var(--red); font-size: 11px; font-weight: 800; letter-spacing: .02em; }
+    h1 { margin: 9px 0 8px; font-family: "Noto Serif Devanagari", "Nirmala UI", Mangal, Georgia, serif; font-size: clamp(30px, 4vw, 42px); font-weight: 600; letter-spacing: -.035em; }
+    .intro { max-width: 670px; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.65; }
+    .page-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 28px; }
+    .primary, .secondary, .quiet {
+      min-height: 42px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 0 15px; border-radius: 9px; font-size: 12px; font-weight: 650; transition: .2s;
+    }
+    .primary { border: 1px solid var(--green); background: linear-gradient(120deg, #df5b25, #b93424); color: white; box-shadow: 0 5px 14px rgba(186, 55, 33, .16); }
+    .primary:hover { border-color: var(--green-dark); background: linear-gradient(120deg, #c64921, #92241f); transform: translateY(-1px); }
+    .secondary { border: 1px solid var(--line); background: white; color: var(--ink); }
+    .secondary:hover { border-color: #e0a37b; background: #fff8f2; }
+    .quiet { min-height: 34px; padding: 0 10px; border: 0; background: transparent; color: var(--green); }
+    .form-layout { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 22px; align-items: start; }
+    .form-card, .info-card, .stat-card, .table-card, .empty-card {
+      border: 1px solid var(--line); border-radius: 14px; background: var(--paper); box-shadow: var(--shadow);
+    }
+    .form-card { overflow: hidden; }
+    .section-heading { padding: 22px 24px 18px; border-bottom: 1px solid var(--line); }
+    .section-heading h2 { margin: 0 0 5px; font-family: Georgia, serif; font-size: 20px; font-weight: 500; }
+    .section-heading p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .form-body { padding: 22px 24px 24px; }
+    .form-section + .form-section { margin-top: 28px; padding-top: 25px; border-top: 1px solid var(--line); }
+    .form-section h3 { margin: 0 0 17px; font-size: 12px; font-weight: 750; }
+    .form-section h3 span { margin-right: 8px; color: var(--saffron); font-size: 11px; }
+    .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px 16px; }
+    .field.full { grid-column: 1 / -1; }
+    label, .field-label { display: block; margin-bottom: 7px; color: #475047; font-size: 11px; font-weight: 650; }
+    .required { color: #b05240; }
+    input, select, textarea {
+      width: 100%; min-height: 42px; padding: 10px 11px; border: 1px solid #dfe2d9; border-radius: 8px;
+      outline: none; background: #fff; color: var(--ink); font-size: 12px; transition: border-color .2s, box-shadow .2s;
+    }
+    textarea { min-height: 76px; resize: vertical; }
+    input:focus, select:focus, textarea:focus { border-color: #e77a3c; box-shadow: 0 0 0 3px rgba(221,91,36,.12); }
+    input::placeholder, textarea::placeholder { color: #a4aaa2; }
+    .hint { margin: 6px 0 0; color: #8a9289; font-size: 10px; line-height: 1.5; }
+    .upload-box {
+      min-height: 128px; display: flex; align-items: center; gap: 14px; padding: 15px;
+      border: 1px dashed #e6b38d; border-radius: 10px; background: #fffaf5;
+    }
+    .upload-box input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+    .upload-icon { flex: 0 0 40px; display: grid; place-items: center; height: 40px; border-radius: 11px; background: var(--green-pale); color: var(--green); font-size: 19px; }
+    .upload-copy { min-width: 0; flex: 1; }
+    .upload-copy strong { display: block; margin-bottom: 5px; font-size: 11px; }
+    .upload-copy span { display: block; color: var(--muted); font-size: 10px; line-height: 1.5; }
+    .upload-action { flex: 0 0 auto; color: var(--green); font-size: 10px; font-weight: 700; }
+    .upload-preview { display: none; max-width: 82px; max-height: 96px; border-radius: 6px; object-fit: cover; }
+    .ocr-panel { display: none; margin-top: 12px; padding: 12px 13px; border-radius: 8px; background: #fff3e7; color: #75412c; font-size: 10px; line-height: 1.7; }
+    .ocr-panel.visible { display: block; }
+    .form-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 23px; padding-top: 19px; border-top: 1px solid var(--line); }
+    .info-card { padding: 19px; }
+    .info-card + .info-card { margin-top: 14px; }
+    .info-title { margin: 0 0 13px; font-size: 12px; font-weight: 750; }
+    .step { display: flex; gap: 10px; margin: 13px 0; }
+    .step-num { flex: 0 0 22px; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--green-pale); color: var(--green); font-size: 10px; font-weight: 700; }
+    .step-copy strong { display: block; margin: 2px 0 4px; font-size: 10px; }
+    .step-copy span { display: block; color: var(--muted); font-size: 10px; line-height: 1.5; }
+    .privacy-box { padding: 12px; border-radius: 9px; background: var(--saffron-pale); color: #78452c; font-size: 10px; line-height: 1.7; }
+    .privacy-box strong { display: block; margin-bottom: 4px; }
+    .dashboard-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: 25px 0 16px; }
+    .search { max-width: 300px; position: relative; flex: 1; }
+    .search input { padding-left: 34px; }
+    .search:before { content: "⌕"; position: absolute; top: 8px; left: 12px; color: #879087; font-size: 19px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 24px 0; }
+    .stat-card { padding: 17px 19px; }
+    .stat-label { color: var(--muted); font-size: 10px; }
+    .stat-number { margin: 9px 0 4px; font-family: Georgia, serif; font-size: 28px; }
+    .stat-foot { color: #8a9289; font-size: 10px; }
+    .category-overview { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: -10px 0 25px; }
+    .category-card { display: flex; justify-content: space-between; align-items: center; padding: 12px 15px; border: 1px solid var(--line); border-left: 3px solid var(--saffron); border-radius: 10px; background: #fffdfa; }
+    .category-card:nth-child(2) { border-left-color: #db552c; }
+    .category-card:nth-child(3) { border-left-color: #a8322a; }
+    .category-card span { color: #725d53; font-size: 10px; font-weight: 650; }
+    .category-card strong { color: var(--red); font-family: Georgia, serif; font-size: 20px; }
+    .table-card { overflow: hidden; }
+    .table-head { display: flex; align-items: center; justify-content: space-between; padding: 17px 19px; border-bottom: 1px solid var(--line); }
+    .table-head h2 { margin: 0; font-size: 12px; }
+    .table-head span { color: var(--muted); font-size: 10px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; text-align: left; white-space: nowrap; }
+    th { padding: 12px 16px; background: #fff5eb; color: #805c4b; font-size: 9px; font-weight: 700; letter-spacing: .02em; }
+    td { padding: 13px 16px; border-top: 1px solid #eff0e9; font-size: 11px; }
+    td.subtle { color: var(--muted); }
+    .person-cell { display: flex; align-items: center; gap: 9px; }
+    .person-initial { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--green-pale); color: var(--green); font-size: 10px; font-weight: 700; }
+    .person-name { font-weight: 700; }
+    .person-meta { margin-top: 3px; color: var(--muted); font-size: 9px; }
+    .badge { display: inline-block; padding: 5px 8px; border-radius: 20px; background: var(--saffron-pale); color: #87602e; font-size: 9px; font-weight: 700; }
+    .badge.approved { background: #ffe5d4; color: #a23522; }
+    .table-action { border: 0; background: transparent; color: var(--green); font-size: 10px; font-weight: 700; }
+    .category-badge { display: inline-block; padding: 5px 8px; border-radius: 20px; background: #fff0dc; color: #9c4a24; font-size: 9px; font-weight: 700; }
+    .category-badge.adhik-aayu { background: #ffe4d5; color: #a23b22; }
+    .category-badge.widow-widower { background: #fae3e1; color: #942a27; }
+    .empty-card { padding: 46px 20px; text-align: center; box-shadow: none; }
+    .empty-icon { margin-bottom: 12px; color: #df7137; font-size: 28px; }
+    .empty-card h3 { margin: 0 0 7px; font-family: "Noto Serif Devanagari", "Nirmala UI", Mangal, Georgia, serif; font-size: 18px; font-weight: 600; }
+    .empty-card p { margin: 0 0 17px; color: var(--muted); font-size: 11px; }
+    .login-card[hidden] { display: none; }
+    .login-card { max-width: 470px; margin: 15px auto 0; padding: 24px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); box-shadow: var(--shadow); }
+    .login-card h2 { margin: 0 0 7px; font-family: "Noto Serif Devanagari", "Nirmala UI", Mangal, Georgia, serif; font-size: 22px; }
+    .login-card p { color: var(--muted); font-size: 11px; line-height: 1.65; }
+    .login-card form { display: grid; gap: 13px; margin-top: 18px; }
+    .login-error { color: #a83227 !important; }
+    .staff-logout { min-height: 34px; padding: 0 10px; }
+    .staff-logout[hidden] { display: none; }
+    .toast { position: fixed; right: 24px; bottom: 24px; z-index: 20; max-width: min(380px, calc(100vw - 40px)); padding: 13px 16px; border-radius: 10px; background: #8e2920; color: white; box-shadow: var(--shadow); font-size: 12px; opacity: 0; transform: translateY(10px); pointer-events: none; transition: .22s; }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .print-sheet { display: none; }
+    .print-photo { max-width: 130px; max-height: 150px; object-fit: cover; }
+
+    @media (max-width: 900px) {
+      .app { grid-template-columns: 210px minmax(0, 1fr); }
+      .form-layout { grid-template-columns: minmax(0, 1fr); }
+      .info-column { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      .info-card + .info-card { margin-top: 0; }
+    }
+    @media (max-width: 650px) {
+      .app { display: block; }
+      .sidebar { position: static; height: auto; padding: 13px 15px; }
+      .brand { padding: 0 2px 12px; }
+      .brand-mark { width: 36px; height: 36px; font-size: 16px; }
+      .brand-name { font-size: 18px; }
+      .brand-caption { font-size: 8px; }
+      .nav-label, .side-note, .side-foot { display: none; }
+      .nav { display: flex; }
+      .nav-button { justify-content: center; gap: 7px; padding: 9px 7px; font-size: 10px; }
+      .nav-icon { font-size: 14px; }
+      .topbar { height: 51px; padding: 0 18px; }
+      .secure-label { display: none; }
+      .server-status { font-size: 9px; }
+      .content { padding: 28px 16px 42px; }
+      .page-heading { align-items: flex-start; flex-direction: column; margin-bottom: 20px; }
+      .page-heading .primary { align-self: stretch; }
+      .form-body { padding: 18px 16px; }
+      .section-heading { padding: 18px 16px 15px; }
+      .fields { grid-template-columns: 1fr; gap: 13px; }
+      .field.full { grid-column: auto; }
+      .info-column { grid-template-columns: 1fr; }
+      .stats { gap: 8px; }
+      .category-overview { grid-template-columns: 1fr; gap: 7px; margin-top: -6px; }
+      .stat-card { padding: 13px 11px; }
+      .stat-number { font-size: 23px; }
+      .stat-label, .stat-foot { font-size: 9px; }
+      .dashboard-toolbar { align-items: stretch; flex-direction: column; }
+      .search { max-width: none; }
+      .form-actions { flex-direction: column-reverse; }
+      .form-actions button { width: 100%; }
+    }
+    @media print {
+      body { background: #fff; }
+      body * { visibility: hidden !important; }
+      .print-sheet, .print-sheet * { visibility: visible !important; }
+      .print-sheet { display: block !important; position: absolute; inset: 0; width: 100%; padding: 24px; color: #202820; }
+      .print-top { display: flex; justify-content: space-between; align-items: flex-start; padding-bottom: 14px; border-bottom: 2px solid #c34824; }
+      .print-top h1 { margin: 0; color: #ad3027; font-size: 25px; }
+      .print-top p { margin: 5px 0 0; color: #806b61; font-size: 10px; }
+      .print-top img { max-width: 110px; max-height: 125px; object-fit: cover; }
+      .print-sheet h2 { margin: 20px 0 8px; color: #c34824; font-size: 13px; }
+      .print-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
+      .print-item { padding: 7px 0; border-bottom: 1px solid #e8ebe5; font-size: 10px; }
+      .print-item strong { display: block; margin-bottom: 3px; color: #6b756c; font-size: 8px; text-transform: uppercase; }
+      .print-footer { margin-top: 23px; color: #858d84; font-size: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">अ</div>
+        <div>
+          <div class="brand-name">AGBSN</div>
+          <div class="brand-caption">परिचय सम्मेलन</div>
+        </div>
+      </div>
+      <div class="nav-label">मुख्य मेन्यू</div>
+      <nav class="nav" aria-label="मुख्य नेविगेशन">
+        <button class="nav-button active" data-view="intake"><span class="nav-icon">＋</span> नया पंजीकरण</button>
+        <button class="nav-button" data-view="records"><span class="nav-icon">▤</span> आवेदन देखें <span id="nav-count"></span></button>
+      </nav>
+      <div class="side-note">
+        <strong>सर्व ब्राह्मण युवक-युवती परिचय सम्मेलन</strong>
+        <p>परिचय से जुड़ें, रिश्तों को नई दिशा दें। आपकी जानकारी सम्मेलन की पंजीकरण टीम के लिए है।</p>
+      </div>
+      <div class="side-foot">AGBSN · सामाजिक परिचय मंच</div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <div class="crumb">AGBSN <span aria-hidden="true"> / </span> <strong id="crumb-label">नया पंजीकरण</strong></div>
+        <div class="top-right"><span class="server-status" id="backend-status" role="status">लोकल सर्वर जाँच रहे हैं…</span><button type="button" class="quiet staff-logout" id="staff-logout" hidden>लॉग आउट</button><div class="avatar" aria-label="AGBSN">अ</div></div>
+      </header>
+
+      <div class="content">
+        <section class="view active" id="intake-view">
+          <div class="page-heading">
+            <div>
+              <div class="eyebrow">सर्व ब्राह्मण युवक-युवती परिचय सम्मेलन</div>
+              <h1>परिचय से शुरू होती है<br>एक नई शुरुआत।</h1>
+              <p class="intro">प्रतिभागी का विवरण भरें। भरे हुए फ़ॉर्म की तस्वीर अपलोड करके एआई की मदद से जानकारी पहचानें और जमा करने से पहले उसे जाँच लें।</p>
+            </div>
+            <button type="button" class="primary" id="open-records">▤ &nbsp; जमा आवेदन देखें</button>
+          </div>
+
+          <div class="form-layout">
+            <form class="form-card" id="registration-form">
+              <div class="section-heading">
+                <h2>प्रतिभागी पंजीकरण</h2>
+                <p><span class="required">*</span> वाले विवरण भरना आवश्यक है। जमा करने से पहले पहचानी गई सभी जानकारियाँ जाँच लें।</p>
+              </div>
+              <div class="form-body">
+                <section class="form-section">
+                  <h3><span>०१</span> फ़ॉर्म और प्रतिभागी की तस्वीर</h3>
+                  <div class="fields">
+                    <div class="field full">
+                      <label for="form-image">भरे हुए फ़ॉर्म की तस्वीर</label>
+                      <div class="upload-box">
+                        <div class="upload-icon" aria-hidden="true">↥</div>
+                        <div class="upload-copy">
+                          <strong id="form-file-name">जानकारी पहचानने के लिए फ़ॉर्म की तस्वीर चुनें</strong>
+                          <span>JPG, PNG या WebP फ़ाइल (अधिकतम 6 MB)। टेक्स्ट पहचान आपके ब्राउज़र में चलेगी।</span>
+                        </div>
+                        <label class="upload-action" for="form-image">तस्वीर चुनें</label>
+                        <input id="form-image" type="file" accept="image/jpeg,image/png,image/webp">
+                      </div>
+                      <div class="ocr-panel" id="ocr-status" role="status" aria-live="polite"></div>
+                    </div>
+                    <div class="field full">
+                      <label for="person-image">प्रतिभागी की तस्वीर</label>
+                      <div class="upload-box">
+                        <img class="upload-preview" id="person-preview" alt="प्रतिभागी की तस्वीर का पूर्वावलोकन">
+                        <div class="upload-icon" id="person-icon" aria-hidden="true">♡</div>
+                        <div class="upload-copy">
+                          <strong id="person-file-name">हाल की स्पष्ट तस्वीर जोड़ें</strong>
+                          <span>वैकल्पिक, अधिकतम 6 MB। यह तस्वीर प्रिंट होने वाली प्रोफ़ाइल में शामिल होगी।</span>
+                        </div>
+                        <label class="upload-action" for="person-image">तस्वीर चुनें</label>
+                        <input id="person-image" type="file" accept="image/jpeg,image/png,image/webp">
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
+                <section class="form-section">
+                  <h3><span>०२</span> व्यक्तिगत जानकारी</h3>
+                  <div class="fields">
+                    <div class="field"><label for="name">पूरा नाम <span class="required">*</span></label><input id="name" name="name" required autocomplete="name" placeholder="प्रतिभागी का पूरा नाम"></div>
+                    <div class="field"><label for="gender">लिंग <span class="required">*</span></label><select id="gender" name="gender" required><option value="">लिंग चुनें</option><option>पुरुष</option><option>महिला</option><option>बताना नहीं चाहते</option></select></div>
+                    <div class="field"><label for="category">पंजीकरण श्रेणी <span class="required">*</span></label><select id="category" name="category" required><option value="">श्रेणी चुनें</option><option value="normal">सामान्य</option><option value="adhik_aayu">अधिक आयु (३५ वर्ष से अधिक)</option><option value="widow_widower">विधवा / विधुर</option></select></div>
+                    <div class="field"><label for="dob">जन्मतिथि <span class="required">*</span></label><input id="dob" name="dob" type="date" required></div>
+                    <div class="field"><label for="age">आयु <span class="required">*</span></label><input id="age" name="age" type="number" min="18" max="100" required placeholder="जन्मतिथि से स्वतः भरेगी"></div>
+                    <div class="field"><label for="height">कद <span class="required">*</span></label><input id="height" name="height" required placeholder="उदाहरण: 5 फुट 6 इंच"></div>
+                    <div class="field"><label for="race">वर्ण / रंग <span class="required">*</span></label><input id="race" name="race" required placeholder="जैसा फ़ॉर्म में लिखा है"></div>
+                    <div class="field"><label for="manglik">मांगलिक स्थिति <span class="required">*</span></label><select id="manglik" name="manglik" required><option value="">स्थिति चुनें</option><option>हाँ</option><option>नहीं</option><option>आंशिक</option><option>ज्ञात नहीं</option></select></div>
+                    <div class="field"><label for="whatsapp">व्हाट्सऐप नंबर <span class="required">*</span></label><input id="whatsapp" name="whatsapp" type="tel" required autocomplete="tel" placeholder="देश कोड सहित नंबर लिखें"></div>
+                    <div class="field full"><label for="education">शिक्षा / अध्ययन <span class="required">*</span></label><input id="education" name="education" required placeholder="डिग्री, संस्थान या वर्तमान अध्ययन"></div>
+                    <div class="field"><label for="occupation">व्यवसाय / पेशा <span class="required">*</span></label><input id="occupation" name="occupation" required placeholder="वर्तमान काम या पेशा"></div>
+                    <div class="field"><label for="father-occupation">पिता का व्यवसाय <span class="required">*</span></label><input id="father-occupation" name="fatherOccupation" required placeholder="पिता का काम या पेशा"></div>
+                  </div>
+                </section>
+
+                <section class="form-section">
+                  <h3><span>०३</span> परिवार और गोत्र</h3>
+                  <div class="fields">
+                    <div class="field"><label for="father-name">पिता का नाम <span class="required">*</span></label><input id="father-name" name="fatherName" required placeholder="पिता का पूरा नाम"></div>
+                    <div class="field"><label for="mother-name">माता का नाम <span class="required">*</span></label><input id="mother-name" name="motherName" required placeholder="माता का पूरा नाम"></div>
+                    <div class="field"><label for="gotra">प्रतिभागी का गोत्र</label><input id="gotra" name="gotra" placeholder="गोत्र"></div>
+                    <div class="field"><label for="mother-gotra">माता का गोत्र</label><input id="mother-gotra" name="motherGotra" placeholder="माता का गोत्र"></div>
+                    <div class="field"><label for="grandmother-gotra">दादी का गोत्र</label><input id="grandmother-gotra" name="grandmotherGotra" placeholder="दादी का गोत्र"></div>
+                    <div class="field"><label for="maternal-grandmother-gotra">नानी का गोत्र</label><input id="maternal-grandmother-gotra" name="maternalGrandmotherGotra" placeholder="नानी का गोत्र"></div>
+                    <div class="field"><label for="nadi">नाड़ी</label><input id="nadi" name="nadi" placeholder="नाड़ी"></div>
+                    <div class="field"><label for="charan">चरण</label><input id="charan" name="charan" placeholder="चरण"></div>
+                    <div class="field"><label for="nakshatra">नक्षत्र</label><input id="nakshatra" name="nakshatra" placeholder="नक्षत्र"></div>
+                  </div>
+                </section>
+
+                <section class="form-section">
+                  <h3><span>०४</span> जन्म विवरण और पता</h3>
+                  <div class="fields">
+                    <div class="field"><label for="birth-time">जन्म का समय <span class="required">*</span></label><input id="birth-time" name="birthTime" type="time" required></div>
+                    <div class="field"><label for="birth-place">जन्म स्थान <span class="required">*</span></label><input id="birth-place" name="birthPlace" required placeholder="शहर, ज़िला या गाँव"></div>
+                    <div class="field full"><label for="address">वर्तमान पता <span class="required">*</span></label><textarea id="address" name="address" required autocomplete="street-address" placeholder="मकान / गली, शहर, राज्य और पिन कोड"></textarea></div>
+                  </div>
+                </section>
+
+                <div class="form-actions">
+                  <button type="reset" class="secondary" id="clear-form">फ़ॉर्म साफ़ करें</button>
+                  <button type="submit" class="primary">प्रोफ़ाइल बनाएँ और PDF निकालें &nbsp; →</button>
+                </div>
+              </div>
+            </form>
+
+            <aside class="info-column">
+              <div class="info-card">
+                <h3 class="info-title">पंजीकरण कैसे करें</h3>
+                <div class="step"><div class="step-num">१</div><div class="step-copy"><strong>तस्वीर अपलोड करें या विवरण भरें</strong><span>फ़ॉर्म की तस्वीर से जानकारी पहचानें या स्वयं विवरण लिखें।</span></div></div>
+                <div class="step"><div class="step-num">२</div><div class="step-copy"><strong>जाँचकर प्रोफ़ाइल बनाएँ</strong><span>पंजीकरण सहेजने से पहले ज़रूरी जानकारी जाँच लें।</span></div></div>
+                <div class="step"><div class="step-num">३</div><div class="step-copy"><strong>प्रिंट करें या PDF सहेजें</strong><span>सम्मेलन के लिए साफ़-सुथरी प्रोफ़ाइल तैयार करें।</span></div></div>
+              </div>
+              <div class="info-card">
+                <h3 class="info-title">आपकी जानकारी के बारे में</h3>
+                <div class="privacy-box"><strong>डेमो और ऑनलाइन उपयोग</strong>स्थानीय डेमो में आवेदन इसी कंप्यूटर की SQLite फ़ाइल में रहते हैं। GitHub Pages पर स्टाफ़ समीक्षा चालू करने के लिए Supabase प्रोजेक्ट और स्टाफ़ लॉगिन सेटअप आवश्यक है। केवल सार्वजनिक anon key वेबसाइट में रखें—service-role key कभी प्रकाशित न करें। असली निजी विवरण इस्तेमाल करने से पहले सेटअप निर्देशों का पालन करें।</div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view" id="records-view">
+          <div class="page-heading">
+            <div>
+              <div class="eyebrow">AGBSN · पंजीकरण केंद्र</div>
+              <h1>पंजीकरण आवेदन</h1>
+              <p class="intro">आवेदन देखें, प्रतिभागी की जानकारी जाँचें और समीक्षा की स्थिति बदलें।</p>
+            </div>
+            <button type="button" class="primary" id="new-registration">＋ &nbsp; नया पंजीकरण</button>
+          </div>
+          <div class="login-card" id="staff-login-card" hidden>
+            <h2>स्टाफ़ लॉगिन</h2>
+            <p id="staff-login-description">आवेदन देखने के लिए संस्था द्वारा दिया गया स्टाफ़ ईमेल और पासवर्ड दर्ज करें।</p>
+            <p class="login-error" id="staff-setup-warning" hidden>ऑनलाइन स्टाफ़ समीक्षा शुरू करने से पहले Supabase सेटअप पूरा करें।</p>
+            <form id="staff-login-form">
+              <div><label for="staff-email">स्टाफ़ ईमेल</label><input id="staff-email" type="email" autocomplete="username" required></div>
+              <div><label for="staff-password">पासवर्ड</label><input id="staff-password" type="password" autocomplete="current-password" required></div>
+              <p class="login-error" id="staff-login-error" role="alert" hidden></p>
+              <button type="submit" class="primary">सुरक्षित लॉगिन</button>
+            </form>
+          </div>
+          <div id="staff-records-content">
+          <div class="stats">
+            <div class="stat-card"><div class="stat-label">कुल पंजीकरण</div><div class="stat-number" id="stat-total">0</div><div class="stat-foot">डेटाबेस में सहेजे गए</div></div>
+            <div class="stat-card"><div class="stat-label">समीक्षा बाकी</div><div class="stat-number" id="stat-pending">0</div><div class="stat-foot">संस्था की जाँच आवश्यक</div></div>
+            <div class="stat-card"><div class="stat-label">समीक्षा पूरी</div><div class="stat-number" id="stat-reviewed">0</div><div class="stat-foot">जाँचे गए आवेदन</div></div>
+          </div>
+          <div class="category-overview" aria-label="श्रेणी के अनुसार आवेदन">
+            <div class="category-card"><span>सामान्य</span><strong id="count-normal">0</strong></div>
+            <div class="category-card"><span>अधिक आयु (३५ वर्ष से अधिक)</span><strong id="count-adhik-aayu">0</strong></div>
+            <div class="category-card"><span>विधवा / विधुर</span><strong id="count-widow-widower">0</strong></div>
+          </div>
+          <div class="dashboard-toolbar">
+            <div><h2 style="margin:0 0 5px;font-size:14px">प्रतिभागी सूची</h2><span style="color:var(--muted);font-size:10px">यह सूची कॉन्फ़िगर किए गए डेटाबेस से सुरक्षित रूप से लोड होती है।</span></div>
+            <div class="search"><input id="record-search" type="search" placeholder="नाम, शहर या व्हाट्सऐप से खोजें" aria-label="पंजीकरण खोजें"></div>
+          </div>
+          <div id="records-list"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <section class="print-sheet" id="print-sheet" aria-hidden="true"></section>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <script src="agbsn-config.js"></script>
+  <script>
+    (() => {
+      const form = document.getElementById("registration-form");
+      const formImage = document.getElementById("form-image");
+      const personImage = document.getElementById("person-image");
+      const statusPanel = document.getElementById("ocr-status");
+      const toast = document.getElementById("toast");
+      const backendStatus = document.getElementById("backend-status");
+      const maxImageBytes = 6 * 1024 * 1024;
+      const supabaseConfig = window.AGBSN_CONFIG || {};
+      const supabaseConfigured = Boolean(supabaseConfig.url && supabaseConfig.anonKey);
+      const isHostedWebsite = location.protocol === "https:";
+      const remoteMode = supabaseConfigured || isHostedWebsite;
+      let supabaseClient = null;
+      let supabaseInitializationError = "";
+      let staffAuthorized = false;
+      let personImageFile = null;
+      let formImageData = "";
+      let personImageData = "";
+      let toastTimer;
+      const categoryLabels = {
+        normal: "सामान्य",
+        adhik_aayu: "अधिक आयु (35+)",
+        widow_widower: "विधवा / विधुर"
+      };
+
+      if (supabaseConfigured && window.supabase?.createClient) {
+        try {
+          supabaseClient = window.supabase.createClient(supabaseConfig.url, supabaseConfig.anonKey);
+        } catch (error) {
+          supabaseInitializationError = error.message;
+          console.error("Could not initialize Supabase:", error);
+        }
+      } else if (supabaseConfigured) {
+        supabaseInitializationError = "Supabase लाइब्रेरी लोड नहीं हुई।";
+      }
+
+      const labels = {
+        name: ["name", "candidate name", "full name", "yuvak yuvati name", "नाम", "पूरा नाम", "अभ्यर्थी का नाम"],
+        fatherName: ["father name", "father's name", "pita ka naam", "pita ka nam", "पिता का नाम", "पिता का पूरा नाम"],
+        motherName: ["mother name", "mother's name", "mata ka naam", "mata ka nam", "माता का नाम", "माता का पूरा नाम"],
+        education: ["education", "qualification", "studies", "shiksha", "शिक्षा", "योग्यता", "अध्ययन"],
+        gender: ["gender", "sex", "ling", "लिंग"],
+        occupation: ["occupation", "profession", "job", "business", "व्यवसाय", "पेशा", "नौकरी"],
+        fatherOccupation: ["father occupation", "father's occupation", "father profession", "पिता का व्यवसाय", "पिता का पेशा"],
+        address: ["address", "current address", "residence", "pata", "पता", "वर्तमान पता", "निवास स्थान"],
+        whatsapp: ["whatsapp", "mobile", "phone", "contact number", "व्हाट्सऐप", "व्हाट्सएप", "मोबाइल", "मोबाइल नंबर", "संपर्क नंबर"],
+        birthTime: ["time of birth", "birth time", "janm samay", "जन्म समय"],
+        birthPlace: ["place of birth", "birth place", "janm sthan", "जन्म स्थान"],
+        dob: ["date of birth", "dob", "birth date", "janm tithi", "जन्मतिथि", "जन्म तिथि", "जन्म दिनांक"],
+        age: ["age", "आयु", "उम्र"],
+        height: ["height", "kad", "ऊंचाई", "कद"],
+        race: ["race", "complexion", "varna", "वर्ण", "रंग"],
+        manglik: ["manglik", "mangal dosh", "मांगलिक", "मंगल दोष", "मांगलिक स्थिति"]
+      };
+      const birthDateField = form.elements.namedItem("dob");
+      const ageField = form.elements.namedItem("age");
+
+      function updateAgeFromBirthDate() {
+        if (!birthDateField.value) return;
+        const birthDate = new Date(`${birthDateField.value}T00:00:00`);
+        if (Number.isNaN(birthDate.getTime())) return;
+        const today = new Date();
+        let age = today.getFullYear() - birthDate.getFullYear();
+        if (
+          today.getMonth() < birthDate.getMonth()
+          || (today.getMonth() === birthDate.getMonth() && today.getDate() < birthDate.getDate())
+        ) {
+          age -= 1;
+        }
+        ageField.value = String(age);
+      }
+
+      birthDateField.addEventListener("change", updateAgeFromBirthDate);
+
+      function setBackendStatus(isOnline, label) {
+        backendStatus.textContent = label || (isOnline ? "स्थानीय सर्वर चालू" : "स्थानीय सर्वर बंद");
+        backendStatus.classList.toggle("online", isOnline);
+        backendStatus.classList.toggle("offline", !isOnline);
+      }
+
+      async function apiRequest(path, options = {}) {
+        if (remoteMode) {
+          throw new Error("ऑनलाइन Supabase बैकएंड कॉन्फ़िगर नहीं है। सेटअप निर्देश देखें।");
+        }
+        let response;
+        try {
+          response = await fetch(path, {
+            ...options,
+            headers: options.body
+              ? { "Content-Type": "application/json", ...options.headers }
+              : options.headers
+          });
+        } catch (error) {
+          setBackendStatus(false);
+          throw new Error("स्थानीय सर्वर से संपर्क नहीं हो सका। कृपया agbsn_server.py चालू करें।");
+        }
+        let result;
+        try {
+          result = await response.json();
+        } catch (error) {
+          setBackendStatus(false);
+          throw new Error("स्थानीय सर्वर से मान्य जवाब नहीं मिला।");
+        }
+        if (!response.ok) {
+          throw new Error(result.error || "अनुरोध पूरा नहीं हो सका।");
+        }
+        setBackendStatus(true);
+        return result;
+      }
+
+      async function getRecords() {
+        if (!remoteMode) return apiRequest("/api/registrations");
+        if (!supabaseClient) {
+          throw new Error("ऑनलाइन Supabase सेटअप अधूरा है। agbsn-config.js और सेटअप निर्देश जाँचें।");
+        }
+        if (!staffAuthorized) {
+          throw new Error("आवेदन देखने के लिए अधिकृत स्टाफ़ लॉगिन आवश्यक है।");
+        }
+
+        const { data, error } = await supabaseClient
+          .from("registrations")
+          .select("id, submitted_at, category, reviewed, details, photo_path")
+          .order("submitted_at", { ascending: false });
+        if (error) throw new Error(`आवेदन लोड नहीं हुए: ${error.message}`);
+
+        return Promise.all(data.map(async row => {
+          let photo = "";
+          if (row.photo_path) {
+            const { data: signedPhoto, error: photoError } = await supabaseClient
+              .storage.from("agbsn-photos").createSignedUrl(row.photo_path, 3600);
+            if (photoError) throw new Error(`प्रतिभागी की तस्वीर लोड नहीं हुई: ${photoError.message}`);
+            photo = signedPhoto.signedUrl;
+          }
+          return {
+            ...row.details,
+            id: row.id,
+            submittedAt: row.submitted_at,
+            category: row.category,
+            categoryLabel: categoryLabels[row.category] || "श्रेणी नहीं चुनी",
+            reviewed: row.reviewed,
+            photo
+          };
+        }));
+      }
+
+      async function saveRegistration(record) {
+        if (!remoteMode) {
+          return apiRequest("/api/registrations", {
+            method: "POST",
+            body: JSON.stringify(record)
+          });
+        }
+        if (!supabaseClient) {
+          throw new Error("ऑनलाइन Supabase सेटअप अधूरा है। agbsn-config.js और सेटअप निर्देश जाँचें।");
+        }
+
+        const id = crypto.randomUUID();
+        let photoPath = null;
+        if (personImageFile) {
+          const extension = {
+            "image/jpeg": "jpg",
+            "image/png": "png",
+            "image/webp": "webp"
+          }[personImageFile.type];
+          photoPath = `${id}/${crypto.randomUUID()}.${extension}`;
+          const { error: uploadError } = await supabaseClient.storage
+            .from("agbsn-photos")
+            .upload(photoPath, personImageFile, { contentType: personImageFile.type, upsert: false });
+          if (uploadError) throw new Error(`तस्वीर अपलोड नहीं हुई: ${uploadError.message}`);
+        }
+
+        const details = { ...record };
+        delete details.photo;
+        const { error } = await supabaseClient.from("registrations").insert({
+          id,
+          category: record.category,
+          details,
+          photo_path: photoPath
+        });
+        if (error) throw new Error(`आवेदन सहेजा नहीं गया: ${error.message}`);
+        return {
+          ...record,
+          id,
+          submittedAt: new Date().toISOString(),
+          reviewed: false
+        };
+      }
+
+      async function setReviewed(record, reviewed) {
+        if (!remoteMode) {
+          return apiRequest(`/api/registrations/${encodeURIComponent(record.id)}`, {
+            method: "PATCH",
+            body: JSON.stringify({ reviewed })
+          });
+        }
+        const { error } = await supabaseClient
+          .from("registrations")
+          .update({ reviewed })
+          .eq("id", record.id);
+        if (error) throw new Error(`समीक्षा स्थिति सहेजी नहीं गई: ${error.message}`);
+      }
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove("show"), 3600);
+      }
+
+      function showView(name) {
+        document.querySelectorAll(".view").forEach(view => view.classList.toggle("active", view.id === `${name}-view`));
+        document.querySelectorAll(".nav-button").forEach(button => button.classList.toggle("active", button.dataset.view === name));
+        document.getElementById("crumb-label").textContent = name === "records" ? "पंजीकरण आवेदन" : "नया पंजीकरण";
+        if (name === "records") renderRecords();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      document.querySelectorAll(".nav-button").forEach(button => button.addEventListener("click", () => showView(button.dataset.view)));
+      document.getElementById("open-records").addEventListener("click", () => showView("records"));
+      document.getElementById("new-registration").addEventListener("click", () => showView("intake"));
+      document.getElementById("record-search").addEventListener("input", renderRecords);
+
+      function readImage(file, done) {
+        const reader = new FileReader();
+        reader.onload = () => done(String(reader.result || ""));
+        reader.onerror = () => showToast("चुनी गई तस्वीर पढ़ी नहीं जा सकी।");
+        reader.readAsDataURL(file);
+      }
+
+      formImage.addEventListener("change", () => {
+        const file = formImage.files && formImage.files[0];
+        if (!file) return;
+        if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+          showToast("कृपया JPG, PNG या WebP तस्वीर चुनें।");
+          formImage.value = "";
+          return;
+        }
+        if (file.size > maxImageBytes) {
+          showToast("फ़ॉर्म की तस्वीर 6 MB से छोटी चुनें।");
+          formImage.value = "";
+          return;
+        }
+        document.getElementById("form-file-name").textContent = file.name;
+        statusPanel.classList.add("visible");
+        statusPanel.textContent = "फ़ॉर्म के टेक्स्ट की पहचान तैयार हो रही है…";
+        readImage(file, data => {
+          formImageData = data;
+          recognizeForm(data);
+        });
+      });
+
+      personImage.addEventListener("change", () => {
+        const file = personImage.files && personImage.files[0];
+        if (!file) return;
+        if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+          showToast("कृपया JPG, PNG या WebP तस्वीर चुनें।");
+          personImage.value = "";
+          return;
+        }
+        if (file.size > maxImageBytes) {
+          showToast("प्रतिभागी की तस्वीर 6 MB से छोटी चुनें।");
+          personImage.value = "";
+          return;
+        }
+        document.getElementById("person-file-name").textContent = file.name;
+        personImageFile = file;
+        readImage(file, data => {
+          personImageData = data;
+          const preview = document.getElementById("person-preview");
+          preview.src = data;
+          preview.style.display = "block";
+          document.getElementById("person-icon").style.display = "none";
+        });
+      });
+
+      function findExtractedValue(text, alternatives) {
+        const lines = text.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
+        for (let index = 0; index < lines.length; index += 1) {
+          const line = lines[index];
+          const normalized = line.toLowerCase().replace(/[^\p{L}\p{N} ]/gu, " ").replace(/\s+/g, " ").trim();
+          for (const label of alternatives) {
+            const escaped = label.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+            const match = line.match(new RegExp(`^\\s*${escaped}\\s*[:\\-–]?\\s*(.*)$`, "i"));
+            if (match && match[1].trim()) return match[1].trim();
+            if (normalized === label.toLowerCase() && lines[index + 1]) return lines[index + 1];
+          }
+        }
+        return "";
+      }
+
+      async function recognizeForm(imageData) {
+        try {
+          statusPanel.textContent = "ब्राउज़र में टेक्स्ट पहचानने की सुविधा खुल रही है…";
+          if (!window.Tesseract) {
+            await new Promise((resolve, reject) => {
+              const script = document.createElement("script");
+              script.src = "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
+              script.onload = resolve;
+              script.onerror = () => reject(new Error("टेक्स्ट पहचान की सुविधा लोड नहीं हुई। इंटरनेट जाँचें या विवरण स्वयं भरें।"));
+              document.head.appendChild(script);
+            });
+          }
+          const result = await window.Tesseract.recognize(imageData, "eng+hin", {
+            logger: event => {
+              if (event.status === "recognizing text") statusPanel.textContent = `फ़ॉर्म पढ़ा जा रहा है… ${Math.round((event.progress || 0) * 100)}%`;
+            }
+          });
+          const text = result.data.text || "";
+          let extracted = 0;
+          for (const [field, alternatives] of Object.entries(labels)) {
+            const value = findExtractedValue(text, alternatives);
+            const input = form.elements.namedItem(field);
+            if (value && input && !input.value) {
+              input.value = value;
+              extracted += 1;
+            }
+          }
+          updateAgeFromBirthDate();
+          statusPanel.textContent = extracted
+            ? `${extracted} फ़ील्ड के संभावित विवरण पहचाने गए। तस्वीर पहचानने में गलती हो सकती है—कृपया हर जानकारी जाँचें।`
+            : "टेक्स्ट पहचाना गया, लेकिन फ़ॉर्म के परिचित फ़ील्ड नहीं मिले। कृपया विवरण स्वयं भरें।";
+        } catch (error) {
+          console.error("Form text recognition failed:", error);
+          statusPanel.textContent = `${error.message || "टेक्स्ट पहचान पूरी नहीं हो सकी।"} आप फ़ॉर्म में जानकारी स्वयं भर सकते हैं।`;
+        }
+      }
+
+      function formValues() {
+        const data = Object.fromEntries(new FormData(form).entries());
+        const categoryLabels = {
+          normal: "सामान्य",
+          adhik_aayu: "अधिक आयु (35+)",
+          widow_widower: "विधवा / विधुर"
+        };
+        return {
+          ...data,
+          categoryLabel: categoryLabels[data.category],
+          photo: personImageData
+        };
+      }
+
+      form.addEventListener("submit", async event => {
+        event.preventDefault();
+        if (!form.reportValidity()) return;
+        const record = formValues();
+        const submitButton = form.querySelector('button[type="submit"]');
+        submitButton.disabled = true;
+        try {
+          const savedRecord = await saveRegistration(record);
+          await renderRecords();
+          preparePrint(savedRecord);
+          showToast(remoteMode
+            ? "आवेदन सुरक्षित ऑनलाइन डेटाबेस में सहेजा गया। PDF बनाने के लिए प्रिंट करें।"
+            : "आवेदन इस कंप्यूटर के स्थानीय डेटाबेस में सहेजा गया। PDF बनाने के लिए प्रिंट करें।");
+          window.setTimeout(() => window.print(), 250);
+        } catch (error) {
+          showToast(error.message);
+        } finally {
+          submitButton.disabled = false;
+        }
+      });
+
+      form.addEventListener("reset", () => {
+        window.setTimeout(() => {
+          formImageData = "";
+          personImageData = "";
+          personImageFile = null;
+          document.getElementById("form-file-name").textContent = "जानकारी पहचानने के लिए फ़ॉर्म की तस्वीर चुनें";
+          document.getElementById("person-file-name").textContent = "हाल की स्पष्ट तस्वीर जोड़ें";
+          document.getElementById("person-preview").removeAttribute("src");
+          document.getElementById("person-preview").style.display = "none";
+          document.getElementById("person-icon").style.display = "grid";
+          statusPanel.textContent = "";
+          statusPanel.classList.remove("visible");
+        }, 0);
+      });
+
+      function escapeHtml(value) {
+        return String(value || "").replace(/[&<>"']/g, character => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        })[character]);
+      }
+
+      function updateStaffPanel() {
+        const needsLogin = remoteMode && !staffAuthorized;
+        const setupMissing = remoteMode && !supabaseClient;
+        document.getElementById("staff-login-card").hidden = !needsLogin;
+        document.getElementById("staff-records-content").hidden = needsLogin;
+        document.getElementById("staff-login-form").hidden = setupMissing;
+        document.getElementById("staff-setup-warning").hidden = !setupMissing;
+        document.getElementById("staff-logout").hidden = !remoteMode || !staffAuthorized;
+        if (setupMissing) {
+          setBackendStatus(false, "ऑनलाइन सेटअप बाकी");
+          if (supabaseInitializationError) {
+            document.getElementById("staff-setup-warning").textContent = supabaseInitializationError;
+          }
+        }
+      }
+
+      async function renderRecords() {
+        updateStaffPanel();
+        if (remoteMode && !staffAuthorized) return;
+        const container = document.getElementById("records-list");
+        let records;
+        try {
+          records = await getRecords();
+        } catch (error) {
+          setBackendStatus(false, remoteMode ? "ऑनलाइन सेवा में त्रुटि" : "स्थानीय सर्वर बंद");
+          document.getElementById("stat-total").textContent = "—";
+          document.getElementById("stat-reviewed").textContent = "—";
+          document.getElementById("stat-pending").textContent = "—";
+          document.getElementById("nav-count").textContent = "";
+          for (const id of ["count-normal", "count-adhik-aayu", "count-widow-widower"]) {
+            document.getElementById(id).textContent = "—";
+          }
+          const message = remoteMode
+            ? "ऑनलाइन डेटाबेस से संपर्क नहीं हो पाया। कृपया सेटअप और कनेक्शन जाँचें।"
+            : "टर्मिनल में <code>python3 agbsn_server.py</code> चलाकर पृष्ठ को फिर खोलें।";
+          container.innerHTML = `<div class="empty-card"><div class="empty-icon">!</div><h3>आवेदन सूची उपलब्ध नहीं है</h3><p>${escapeHtml(error.message)}<br>${message}</p></div>`;
+          return;
+        }
+        const reviewed = records.filter(record => record.reviewed).length;
+        document.getElementById("stat-total").textContent = records.length;
+        document.getElementById("stat-reviewed").textContent = reviewed;
+        document.getElementById("stat-pending").textContent = records.length - reviewed;
+        document.getElementById("nav-count").textContent = records.length ? `(${records.length})` : "";
+        document.getElementById("count-normal").textContent = records.filter(record => record.category === "normal").length;
+        document.getElementById("count-adhik-aayu").textContent = records.filter(record => record.category === "adhik_aayu").length;
+        document.getElementById("count-widow-widower").textContent = records.filter(record => record.category === "widow_widower").length;
+        const query = document.getElementById("record-search").value.trim().toLowerCase();
+        const filtered = records.filter(record => [record.name, record.categoryLabel, record.address, record.whatsapp, record.birthPlace]
+          .some(value => String(value || "").toLowerCase().includes(query)));
+        if (!filtered.length) {
+          container.innerHTML = `<div class="empty-card"><div class="empty-icon">♡</div><h3>${query ? "कोई मिलता-जुलता आवेदन नहीं मिला" : "अभी कोई आवेदन नहीं है"}</h3><p>${query ? "दूसरा नाम, शहर या नंबर खोजकर देखें।" : "पहली प्रतिभागी प्रोफ़ाइल बनाने के लिए नया पंजीकरण शुरू करें।"}</p>${query ? "" : '<button type="button" class="secondary" id="empty-new">＋ &nbsp; पंजीकरण शुरू करें</button>'}</div>`;
+          const emptyNew = document.getElementById("empty-new");
+          if (emptyNew) emptyNew.addEventListener("click", () => showView("intake"));
+          return;
+        }
+        const categoryLabels = {
+          normal: ["सामान्य", ""],
+          adhik_aayu: ["अधिक आयु (35+)", "adhik-aayu"],
+          widow_widower: ["विधवा / विधुर", "widow-widower"]
+        };
+        container.innerHTML = `<div class="table-card"><div class="table-head"><h2>सभी आवेदन</h2><span>${filtered.length} आवेदन</span></div><div class="table-wrap"><table><thead><tr><th>प्रतिभागी</th><th>श्रेणी</th><th>शिक्षा और पेशा</th><th>जन्म विवरण</th><th>व्हाट्सऐप</th><th>समीक्षा स्थिति</th><th>कार्रवाई</th></tr></thead><tbody>${filtered.map(record => {
+          const [categoryLabel, categoryClass] = categoryLabels[record.category] || ["श्रेणी नहीं चुनी", ""];
+          return `<tr>
+          <td><div class="person-cell">${record.photo ? `<img class="person-initial" src="${record.photo}" alt="" style="object-fit:cover">` : `<div class="person-initial">${escapeHtml((record.name || "?").slice(0, 1).toUpperCase())}</div>`}<div><div class="person-name">${escapeHtml(record.name)}</div><div class="person-meta">${escapeHtml(record.gender)} · ${escapeHtml(record.age || "आयु नहीं दी")}</div></div></div></td>
+          <td><span class="category-badge ${categoryClass}">${categoryLabel}</span></td>
+          <td>${escapeHtml(record.education)}<div class="person-meta">${escapeHtml(record.occupation)}</div></td>
+          <td>${escapeHtml(record.birthPlace)}<div class="person-meta">${escapeHtml(formatDate(record.dob))}</div></td>
+          <td>${escapeHtml(record.whatsapp)}</td>
+          <td><span class="badge ${record.reviewed ? "approved" : ""}">${record.reviewed ? "समीक्षा पूरी" : "समीक्षा बाकी"}</span></td>
+          <td><button class="table-action" type="button" data-record="${escapeHtml(record.id)}">प्रोफ़ाइल / PDF</button><button class="table-action" type="button" data-review="${escapeHtml(record.id)}">${record.reviewed ? "फिर से खोलें" : "समीक्षित करें"}</button></td>
+        </tr>`;
+        }).join("")}</tbody></table></div></div>`;
+        container.querySelectorAll("[data-record]").forEach(button => button.addEventListener("click", () => {
+          getRecords().then(records => {
+            const record = records.find(item => item.id === button.dataset.record);
+            if (!record) throw new Error("यह आवेदन नहीं मिला।");
+            preparePrint(record);
+            window.print();
+          }).catch(error => showToast(error.message));
+        }));
+        container.querySelectorAll("[data-review]").forEach(button => button.addEventListener("click", async () => {
+          button.disabled = true;
+          try {
+            const records = await getRecords();
+            const record = records.find(item => item.id === button.dataset.review);
+            if (!record) throw new Error("यह आवेदन नहीं मिला।");
+            await setReviewed(record, !record.reviewed);
+            await renderRecords();
+          } catch (error) {
+            showToast(error.message);
+            button.disabled = false;
+          }
+        }));
+      }
+
+      function formatDate(value) {
+        if (!value) return "—";
+        const date = new Date(`${value}T00:00:00`);
+        return Number.isNaN(date.getTime()) ? value : new Intl.DateTimeFormat("hi-IN").format(date);
+      }
+
+      function preparePrint(record) {
+        const groups = [
+          ["व्यक्तिगत जानकारी", [["पूरा नाम", "name"], ["लिंग", "gender"], ["पंजीकरण श्रेणी", "categoryLabel"], ["जन्मतिथि", "dob"], ["आयु", "age"], ["कद", "height"], ["वर्ण / रंग", "race"], ["मांगलिक स्थिति", "manglik"], ["व्हाट्सऐप नंबर", "whatsapp"], ["शिक्षा / अध्ययन", "education"], ["व्यवसाय / पेशा", "occupation"], ["पिता का व्यवसाय", "fatherOccupation"]]],
+          ["परिवार और गोत्र", [["पिता का नाम", "fatherName"], ["माता का नाम", "motherName"], ["प्रतिभागी का गोत्र", "gotra"], ["माता का गोत्र", "motherGotra"], ["दादी का गोत्र", "grandmotherGotra"], ["नानी का गोत्र", "maternalGrandmotherGotra"], ["नाड़ी", "nadi"], ["चरण", "charan"], ["नक्षत्र", "nakshatra"]]],
+          ["जन्म विवरण और पता", [["जन्म का समय", "birthTime"], ["जन्म स्थान", "birthPlace"], ["वर्तमान पता", "address"]]]
+        ];
+        document.getElementById("print-sheet").innerHTML = `<div class="print-top"><div><h1>AGBSN</h1><p>सर्व ब्राह्मण युवक-युवती परिचय सम्मेलन · प्रतिभागी प्रोफ़ाइल</p></div>${record.photo ? `<img class="print-photo" src="${record.photo}" alt="प्रतिभागी की तस्वीर">` : ""}</div>${groups.map(([title, fields]) => `<h2>${title}</h2><div class="print-grid">${fields.map(([label, key]) => `<div class="print-item"><strong>${label}</strong>${escapeHtml(key === "dob" ? formatDate(record[key]) : record[key]) || "—"}</div>`).join("")}</div>`).join("")}<div class="print-footer">AGBSN · पंजीकरण तिथि ${new Intl.DateTimeFormat("hi-IN").format(new Date(record.submittedAt))} · कृपया प्रतिभागी से विवरण की पुष्टि करें।</div>`;
+      }
+
+      async function verifyStaffAccess() {
+        const { data, error } = await supabaseClient.rpc("is_agbsn_staff");
+        if (error) throw new Error(`स्टाफ़ अनुमति जाँची नहीं जा सकी: ${error.message}`);
+        return data === true;
+      }
+
+      document.getElementById("staff-login-form").addEventListener("submit", async event => {
+        event.preventDefault();
+        const errorMessage = document.getElementById("staff-login-error");
+        errorMessage.hidden = true;
+        const submitButton = event.currentTarget.querySelector('button[type="submit"]');
+        submitButton.disabled = true;
+        try {
+          const { error } = await supabaseClient.auth.signInWithPassword({
+            email: document.getElementById("staff-email").value.trim(),
+            password: document.getElementById("staff-password").value
+          });
+          if (error) throw new Error(`लॉगिन नहीं हो सका: ${error.message}`);
+          if (!await verifyStaffAccess()) {
+            await supabaseClient.auth.signOut();
+            throw new Error("यह खाता AGBSN स्टाफ़ के रूप में अधिकृत नहीं है।");
+          }
+          staffAuthorized = true;
+          setBackendStatus(true, "सुरक्षित स्टाफ़ सत्र चालू");
+          updateStaffPanel();
+          await renderRecords();
+        } catch (error) {
+          errorMessage.textContent = error.message;
+          errorMessage.hidden = false;
+        } finally {
+          submitButton.disabled = false;
+        }
+      });
+
+      document.getElementById("staff-logout").addEventListener("click", async () => {
+        const { error } = await supabaseClient.auth.signOut();
+        if (error) {
+          showToast(`लॉग आउट नहीं हो सका: ${error.message}`);
+          return;
+        }
+        staffAuthorized = false;
+        updateStaffPanel();
+      });
+
+      async function initializeBackend() {
+        if (!remoteMode) {
+          try {
+            await apiRequest("/api/health");
+          } catch (error) {
+            setBackendStatus(false);
+          }
+          await renderRecords();
+          return;
+        }
+
+        if (!supabaseClient) {
+          updateStaffPanel();
+          return;
+        }
+
+        setBackendStatus(true, "ऑनलाइन बैकएंड तैयार");
+        supabaseClient.auth.onAuthStateChange(event => {
+          if (event === "SIGNED_OUT") {
+            staffAuthorized = false;
+            updateStaffPanel();
+          }
+        });
+
+        try {
+          const { data, error } = await supabaseClient.auth.getSession();
+          if (error) throw new Error(`लॉगिन स्थिति जाँची नहीं जा सकी: ${error.message}`);
+          if (data.session) {
+            if (await verifyStaffAccess()) {
+              staffAuthorized = true;
+              setBackendStatus(true, "सुरक्षित स्टाफ़ सत्र चालू");
+            } else {
+              await supabaseClient.auth.signOut();
+            }
+          }
+        } catch (error) {
+          console.error("Could not initialize the staff session:", error);
+          setBackendStatus(false, "ऑनलाइन सेवा में त्रुटि");
+        }
+        updateStaffPanel();
+        await renderRecords();
+      }
+
+      initializeBackend();
+    })();
+  </script>
+</body>
+</html>
